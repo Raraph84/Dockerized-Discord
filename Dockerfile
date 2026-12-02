@@ -1,6 +1,6 @@
 FROM debian:13
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget xdg-utils libgl1 libegl1
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget xdg-utils libgl1 libegl1 fonts-noto-color-emoji
 
 RUN wget -O /tmp/discord.deb "https://discord.com/api/download?platform=linux&format=deb" && \
     apt-get install -y /tmp/discord.deb && rm /tmp/discord.deb
@@ -8,4 +8,5 @@ RUN wget -O /tmp/discord.deb "https://discord.com/api/download?platform=linux&fo
 RUN useradd -m raraph84
 USER raraph84
 
-CMD ["discord", "--no-sandbox", "--disable-gpu-sandbox"]
+COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+CMD ["/usr/local/bin/entrypoint.sh"]
