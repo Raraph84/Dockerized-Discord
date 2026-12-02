@@ -1,0 +1,11 @@
+FROM debian:13
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget xdg-utils
+
+RUN wget -O /tmp/discord.deb "https://discord.com/api/download?platform=linux&format=deb" && \
+    apt-get install -y /tmp/discord.deb && rm /tmp/discord.deb
+
+RUN useradd -m raraph84
+USER raraph84
+
+CMD ["discord", "--no-sandbox", "--disable-gpu-sandbox"]
