@@ -8,6 +8,8 @@ docker run --rm -it \
   --env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/xdg-runtime/bus \
   --volume /run/user/1000/wayland-0:/run/xdg-runtime/wayland-0:ro \
   --volume /run/user/1000/bus:/run/xdg-runtime/bus:ro \
+  --volume /run/user/1000/pulse:/run/host-pulse:ro \
+  --volume ~/.config/pulse/cookie:/home/raraph84/.config/pulse/cookie:ro \
   --volume ./config:/home/raraph84/.config/discord \
   --shm-size=2g \
   --gpus all \

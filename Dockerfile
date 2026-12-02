@@ -8,5 +8,7 @@ RUN wget -O /tmp/discord.deb "https://discord.com/api/download?platform=linux&fo
 RUN useradd -m raraph84
 USER raraph84
 
+COPY pipewire.conf /home/raraph84/.config/pipewire/pipewire.conf.d/discord-audio.conf
+
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 CMD ["/usr/local/bin/entrypoint.sh"]
