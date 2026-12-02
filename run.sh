@@ -9,4 +9,5 @@ docker run --rm -it \
   --volume /tmp/.X11-unix:/tmp/.X11-unix:ro \
   --volume ./config:/home/raraph84/.config/discord \
   --shm-size=2g \
+  --gpus all \
   discord
