@@ -1,2 +1,2 @@
 #!/bin/sh
-exec discord --no-sandbox --enable-blink-features=MiddleClickAutoscroll
+exec discord --no-sandbox --ozone-platform=wayland --enable-blink-features=MiddleClickAutoscroll
