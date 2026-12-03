@@ -1,5 +1,10 @@
 #!/bin/sh -e
 
+# Initialize xdg runtime dir for ipc
+rm -rf $XDG_RUNTIME_DIR/xdg-runtime-discord $XDG_RUNTIME_DIR/discord-ipc-0
+mkdir $XDG_RUNTIME_DIR/xdg-runtime-discord
+ln -s $XDG_RUNTIME_DIR/xdg-runtime-discord/discord-ipc-0 $XDG_RUNTIME_DIR/discord-ipc-0
+
 docker build -t discord .
 docker run --rm -it \
   --name discord \
@@ -19,6 +24,8 @@ docker run --rm -it \
   `# Mount /dev and add cgroup rules for camera devices` \
   --volume /dev:/dev \
   --device-cgroup-rule='c 81:* rmw' \
+  `# Mount xdg runtime dir to host for ipc` \
+  --volume $XDG_RUNTIME_DIR/xdg-runtime-discord:/run/xdg-runtime \
   `# Increase shared memory size and pass gpu to reduce interface lagginess` \
   --shm-size=2g \
   --gpus all \
