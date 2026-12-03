@@ -3,6 +3,7 @@
 docker build -t discord .
 docker run --rm -it \
   --name discord \
+  --env TZ=Europe/Paris \
   --env WAYLAND_DISPLAY \
   --env XDG_SESSION_TYPE=wayland \
   --env XDG_RUNTIME_DIR=/run/xdg-runtime \
