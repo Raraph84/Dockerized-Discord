@@ -12,7 +12,7 @@ docker run --rm -it \
   --volume /run/user/1000/bus:/run/xdg-runtime/bus:ro \
   --volume /run/user/1000/pulse:/run/host-pulse:ro \
   --volume ~/.config/pulse/cookie:/home/user/.config/pulse/cookie:ro \
-  --volume ./config:/home/user/.config/discord \
+  --volume ~/.config/discord:/home/user/.config/discord \
   --volume /dev:/dev \
   --device-cgroup-rule='c 81:* rmw' \
   --shm-size=2g \
