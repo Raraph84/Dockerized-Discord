@@ -1,6 +1,6 @@
 #!/bin/sh
 
-mkdir -p $XDG_RUNTIME_DIR /tmp/container-runtime
+mkdir -p /tmp/container-runtime
 XDG_RUNTIME_DIR=/tmp/container-runtime pipewire &
 XDG_RUNTIME_DIR=/tmp/container-runtime wireplumber &
 XDG_RUNTIME_DIR=/tmp/container-runtime pipewire-pulse &
