@@ -13,6 +13,8 @@ docker run --rm -it \
   --volume /run/user/1000/pulse:/run/host-pulse:ro \
   --volume ~/.config/pulse/cookie:/home/raraph84/.config/pulse/cookie:ro \
   --volume ./config:/home/raraph84/.config/discord \
+  --volume /dev:/dev \
+  --device-cgroup-rule='c 81:* rmw' \
   --shm-size=2g \
   --gpus all \
   discord
