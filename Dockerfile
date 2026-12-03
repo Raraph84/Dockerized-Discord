@@ -5,7 +5,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 RUN wget -O /tmp/discord.deb "https://discord.com/api/download?platform=linux&format=deb" && \
     apt-get install -y /tmp/discord.deb && rm /tmp/discord.deb
 
-RUN useradd -m user
+RUN useradd -m user && mkdir /run/xdg-runtime /run/xdg-runtime-pipewire && \
+    chown user:user /run/xdg-runtime /run/xdg-runtime-pipewire
 USER user
 
 COPY pipewire.conf /home/user/.config/pipewire/pipewire.conf.d/discord-audio.conf

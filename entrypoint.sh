@@ -1,9 +1,8 @@
 #!/bin/sh
 
-mkdir -p /tmp/container-runtime
-XDG_RUNTIME_DIR=/tmp/container-runtime pipewire &
-XDG_RUNTIME_DIR=/tmp/container-runtime wireplumber &
-XDG_RUNTIME_DIR=/tmp/container-runtime pipewire-pulse &
-export PULSE_SERVER=unix:/tmp/container-runtime/pulse/native
+XDG_RUNTIME_DIR=/run/xdg-runtime-pipewire pipewire &
+XDG_RUNTIME_DIR=/run/xdg-runtime-pipewire wireplumber &
+XDG_RUNTIME_DIR=/run/xdg-runtime-pipewire pipewire-pulse &
+export PULSE_SERVER=unix:/run/xdg-runtime-pipewire/pulse/native
 
 exec discord --no-sandbox --ozone-platform=wayland --enable-blink-features=MiddleClickAutoscroll
