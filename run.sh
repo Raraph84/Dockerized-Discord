@@ -4,6 +4,7 @@ docker build -t discord .
 docker run --rm -it \
   --name discord \
   --env WAYLAND_DISPLAY \
+  --env XDG_SESSION_TYPE=wayland \
   --env XDG_RUNTIME_DIR=/run/xdg-runtime \
   --env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/xdg-runtime/bus \
   --volume /run/user/1000/wayland-0:/run/xdg-runtime/wayland-0:ro \
