@@ -1,5 +1,13 @@
 #!/bin/sh -e
 
+# Create Desktop entry
+cat > ~/.local/share/applications/dockerized-discord.desktop <<EOF
+[Desktop Entry]
+Type=Application
+Name=Dockerized Discord
+Exec=sh -c "cd $(pwd) && ./run.sh"
+EOF
+
 # Initialize config directories for permissions
 mkdir -p ~/.config/discord ~/.config/Vencord
 
