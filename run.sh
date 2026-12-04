@@ -21,7 +21,7 @@ if ! docker image inspect discord >/dev/null 2>&1; then
   docker build -t discord .
 fi
 
-docker run --rm -it \
+docker run --rm -itd \
   --name discord \
   --env TZ=Europe/Paris \
   `# Mount Wayland session params` \
