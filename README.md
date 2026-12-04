@@ -24,3 +24,12 @@ The script builds the image and starts the container. Configuration is persisted
 - Discord IPC (Rich Presence)
 - Camera access
 - NVIDIA Hardware acceleration
+- [Vencord](https://vencord.dev) support
+
+## Vencord
+
+While the container is running, install Vencord with:
+
+```sh
+docker exec -it discord sh -c "$(curl -sS https://vencord.dev/install.sh)"
+```

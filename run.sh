@@ -1,5 +1,8 @@
 #!/bin/sh -e
 
+# Initialize config directories for permissions
+mkdir -p ~/.config/discord ~/.config/Vencord
+
 # Initialize xdg runtime dir for ipc
 rm -rf $XDG_RUNTIME_DIR/xdg-runtime-discord $XDG_RUNTIME_DIR/discord-ipc-0
 mkdir $XDG_RUNTIME_DIR/xdg-runtime-discord
@@ -21,6 +24,7 @@ docker run --rm -it \
   --volume ~/.config/pulse/cookie:/home/user/.config/pulse/cookie:ro \
   `# Mount config to persist it` \
   --volume ~/.config/discord:/home/user/.config/discord \
+  --volume ~/.config/Vencord:/home/user/.config/Vencord \
   `# Mount /dev and add cgroup rules for camera devices` \
   --volume /dev:/dev \
   --device-cgroup-rule='c 81:* rmw' \
