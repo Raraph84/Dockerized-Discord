@@ -8,7 +8,11 @@ rm -rf $XDG_RUNTIME_DIR/xdg-runtime-discord $XDG_RUNTIME_DIR/discord-ipc-0
 mkdir $XDG_RUNTIME_DIR/xdg-runtime-discord
 ln -s $XDG_RUNTIME_DIR/xdg-runtime-discord/discord-ipc-0 $XDG_RUNTIME_DIR/discord-ipc-0
 
-docker build -t discord .
+# Build image if it doesn't exist
+if ! docker image inspect discord >/dev/null 2>&1; then
+  docker build -t discord .
+fi
+
 docker run --rm -it \
   --name discord \
   --env TZ=Europe/Paris \
