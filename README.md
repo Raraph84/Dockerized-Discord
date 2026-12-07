@@ -22,6 +22,7 @@ The script builds the image and starts the container. Configuration is persisted
 - Native Wayland
 - Audio via PipeWire tunnel to the host (headphones, microphone, screen sharing)
 - Discord IPC (Rich Presence)
+- Open links
 - Camera access
 - NVIDIA Hardware acceleration
 - [Vencord](https://vencord.dev) support
