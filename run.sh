@@ -1,13 +1,5 @@
 #!/bin/sh -e
 
-# Create Desktop entry
-cat > ~/.local/share/applications/dockerized-discord.desktop <<EOF
-[Desktop Entry]
-Type=Application
-Name=Dockerized Discord
-Exec=sh -c "cd $(pwd) && ./run.sh"
-EOF
-
 # Initialize config directories for permissions
 mkdir -p ~/.config/discord ~/.config/discord/Vencord
 
@@ -15,11 +7,6 @@ mkdir -p ~/.config/discord ~/.config/discord/Vencord
 rm -rf $XDG_RUNTIME_DIR/xdg-runtime-discord $XDG_RUNTIME_DIR/discord-ipc-0
 mkdir $XDG_RUNTIME_DIR/xdg-runtime-discord
 ln -s $XDG_RUNTIME_DIR/xdg-runtime-discord/discord-ipc-0 $XDG_RUNTIME_DIR/discord-ipc-0
-
-# Build image if it doesn't exist
-if ! docker image inspect discord >/dev/null 2>&1; then
-  docker build -t discord .
-fi
 
 docker run --rm -itd \
   --name discord \

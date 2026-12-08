@@ -12,6 +12,7 @@ Native Discord on Wayland, isolated in Docker.
 ## Usage
 
 ```sh
+./install.sh
 ./run.sh
 ```
 
