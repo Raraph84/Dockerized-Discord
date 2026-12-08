@@ -12,7 +12,8 @@ RUN useradd -m user && mkdir /run/xdg-runtime /run/xdg-runtime-pipewire && \
 USER user
 
 COPY xdg-open /usr/local/bin/xdg-open
-COPY pipewire.conf /home/user/.config/pipewire/pipewire.conf.d/discord-audio.conf
+COPY pipewire.conf /home/user/.config/pipewire/pipewire.conf.d/screenshare-void.conf
+COPY tunnels /home/user/.config/pipewire/tunnels
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 CMD ["/usr/local/bin/entrypoint.sh"]
